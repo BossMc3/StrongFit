@@ -6,6 +6,10 @@ import com.example.strongfit.model.WorkoutSet;
 import com.example.strongfit.repository.ExerciseRepository;
 import com.example.strongfit.repository.WorkoutSetRepository;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -31,6 +35,13 @@ public class WorkoutSetController {
     @GetMapping("/exercise/{exerciseId}")
     public List<WorkoutSet> getSetsByExercise(@PathVariable Long exerciseId) {
         return setRepository.findByExerciseId(exerciseId);
+    }
+
+    @GetMapping("/exercise/{exerciseId}/paged")
+    public Page<WorkoutSet> getSetsByExercise(
+            @PathVariable Long exerciseId,
+            @PageableDefault(size = 10, sort = "date", direction = Sort.Direction.DESC) Pageable pageable) {
+        return  setRepository.findByExerciseId(exerciseId, pageable);
     }
 
     @PostMapping("/exercise/{exerciseId}")
