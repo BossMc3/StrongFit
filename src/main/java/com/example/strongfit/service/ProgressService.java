@@ -29,19 +29,27 @@ public class ProgressService {
 
         double maxWeight = 0.0;
         double totalVolume = 0.0;
+        double maxEstimated1Rm = 0.0;
 
         for (WorkoutSet s : sets) {
             if (s.getWeightKg() > maxWeight) {
                 maxWeight = s.getWeightKg();
             }
             totalVolume += s.getWeightKg() * s.getReps();
+
+            double curret1Rm = s.getWeightKg() * (1.0 + (s.getReps() / 30.0));
+            if(curret1Rm > maxEstimated1Rm)
+                maxEstimated1Rm = curret1Rm;
         }
+
+        maxEstimated1Rm = Math.round(maxEstimated1Rm * 100.0) / 100.0;
 
         return new ExerciseProgressDTO(
                 exercise.getName(),
                 sets.size(),
                 maxWeight,
                 totalVolume,
+                maxEstimated1Rm,
                 sets
         );
     }

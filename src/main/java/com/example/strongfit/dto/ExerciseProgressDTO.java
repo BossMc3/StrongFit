@@ -10,13 +10,15 @@ public class ExerciseProgressDTO {
     private int totalSets;
     private double maxWeightKg;
     private double totalVolumeKg;
+    private double estimated1Rm;
     private List<WorkoutSet> history;
 
-    public ExerciseProgressDTO(String exerciseName, int totalSets, double maxWeightKg, double totalVolumeKg, List<WorkoutSet> history) {
+    public ExerciseProgressDTO(String exerciseName, int totalSets, double maxWeightKg, double totalVolumeKg, double estimated1Rm, List<WorkoutSet> history) {
         this.exerciseName = exerciseName;
         this.totalSets = totalSets;
         this.maxWeightKg = maxWeightKg;
         this.totalVolumeKg = totalVolumeKg;
+        this.estimated1Rm = estimated1Rm;
         this.history = history;
     }
 
@@ -24,5 +26,6 @@ public class ExerciseProgressDTO {
     public int getTotalSets() { return totalSets; }
     public double getMaxWeightKg() { return maxWeightKg; }
     public double getTotalVolumeKg() { return totalVolumeKg; }
+    public double getEstimated1Rm() { return estimated1Rm; }
     public List<WorkoutSet> getHistory() { return history; }
 }

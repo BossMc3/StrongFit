@@ -56,6 +56,7 @@ public class ProgressServiceTest {
         assertEquals(2, result.getTotalSets());
         assertEquals(100.0, result.getMaxWeightKg());
         assertEquals(1140.0, result.getTotalVolumeKg());
+        assertEquals(116.67, result.getEstimated1Rm());
     }
 
     @Test
