@@ -5,6 +5,7 @@ import com.example.strongfit.dto.ExerciseProgressDTO;
 import com.example.strongfit.model.Exercise;
 import com.example.strongfit.repository.ExerciseRepository;
 import com.example.strongfit.service.ProgressService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -37,13 +38,13 @@ public class ExerciseController {
     }
 
     @PostMapping
-    public Exercise addExercise(@RequestBody Exercise newExercise){
+    public Exercise addExercise(@Valid @RequestBody Exercise newExercise){
         newExercise.setId(null);
         return repository.save(newExercise);
     }
 
     @PutMapping("/{id}")
-    public Exercise updateExercise(@PathVariable Long id, @RequestBody Exercise updatedData){
+    public Exercise updateExercise(@Valid @PathVariable Long id, @RequestBody Exercise updatedData){
        return repository.findById(id)
                .map(existing -> {
                    existing.setName(updatedData.getName());

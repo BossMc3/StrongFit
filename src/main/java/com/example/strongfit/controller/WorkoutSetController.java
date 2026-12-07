@@ -1,9 +1,11 @@
 package com.example.strongfit.controller;
 
+import com.example.strongfit.exception.ResourceNotFoundException;
 import com.example.strongfit.model.Exercise;
 import com.example.strongfit.model.WorkoutSet;
 import com.example.strongfit.repository.ExerciseRepository;
 import com.example.strongfit.repository.WorkoutSetRepository;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -32,9 +34,9 @@ public class WorkoutSetController {
     }
 
     @PostMapping("/exercise/{exerciseId}")
-    public WorkoutSet addSet(@PathVariable Long exerciseId, @RequestBody WorkoutSet newSet) {
+    public WorkoutSet addSet(@PathVariable Long exerciseId, @Valid @RequestBody WorkoutSet newSet) {
         Exercise exercise = exerciseRepository.findById(exerciseId)
-                .orElseThrow(() -> new RuntimeException("Exercitiul nu exista!"));
+                .orElseThrow(() -> new ResourceNotFoundException("Exercitiul cu ID-ul " + exerciseId + " nu exista!"));
 
         newSet.setId(null);
         newSet.setExercise(exercise);

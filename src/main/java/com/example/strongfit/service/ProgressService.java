@@ -1,6 +1,7 @@
 package com.example.strongfit.service;
 
 import com.example.strongfit.dto.ExerciseProgressDTO;
+import com.example.strongfit.exception.ResourceNotFoundException;
 import com.example.strongfit.model.Exercise;
 import com.example.strongfit.model.WorkoutSet;
 import com.example.strongfit.repository.ExerciseRepository;
@@ -22,7 +23,7 @@ public class ProgressService {
 
     public ExerciseProgressDTO calculateProgress(Long exerciseId) {
         Exercise exercise = exerciseRepository.findById(exerciseId)
-                .orElseThrow(() -> new RuntimeException("Exercitiul nu exista!"));
+                .orElseThrow(() -> new ResourceNotFoundException("Exercitiul cu ID-ul " + exerciseId + " nu exista!"));
 
         List<WorkoutSet> sets = setRepository.findByExerciseId(exerciseId);
 

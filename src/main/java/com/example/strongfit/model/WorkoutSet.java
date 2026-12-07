@@ -1,6 +1,8 @@
 package com.example.strongfit.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDate;
 
@@ -11,7 +13,10 @@ public class WorkoutSet {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Positive(message = "Greutatea trebuie sa fie mai mare decat 0")
     private double weightKg;
+
+    @Min(value = 1, message = "Numarul de repetari trebuie sa fie cel putin 1")
     private int reps;
     private LocalDate date;
 
