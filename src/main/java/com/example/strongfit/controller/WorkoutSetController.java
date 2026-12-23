@@ -10,9 +10,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -32,16 +34,24 @@ public class WorkoutSetController {
         return setRepository.findAll();
     }
 
-    @GetMapping("/exercise/{exerciseId}")
-    public List<WorkoutSet> getSetsByExercise(@PathVariable Long exerciseId) {
-        return setRepository.findByExerciseId(exerciseId);
-    }
-
     @GetMapping("/exercise/{exerciseId}/paged")
     public Page<WorkoutSet> getSetsByExercise(
             @PathVariable Long exerciseId,
             @PageableDefault(size = 10, sort = "date", direction = Sort.Direction.DESC) Pageable pageable) {
         return  setRepository.findByExerciseId(exerciseId, pageable);
+    }
+
+    @GetMapping("/exercise/{exerciseId}")
+    public Page<WorkoutSet> getSetsByExercise(
+            @PathVariable Long exerciseId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)LocalDate endDate,
+            @PageableDefault(size = 10, sort = "date", direction = Sort.Direction.DESC)Pageable pageable) {
+
+        if (startDate != null && endDate != null) {
+            return setRepository.findByExerciseIdAndDateBetween(exerciseId, startDate, endDate, pageable);
+        }
+        return setRepository.findByExerciseId(exerciseId, pageable);
     }
 
     @PostMapping("/exercise/{exerciseId}")
