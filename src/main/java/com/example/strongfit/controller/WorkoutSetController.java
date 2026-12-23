@@ -1,5 +1,6 @@
 package com.example.strongfit.controller;
 
+import com.example.strongfit.dto.CreateWorkoutSetRequest;
 import com.example.strongfit.exception.ResourceNotFoundException;
 import com.example.strongfit.model.Exercise;
 import com.example.strongfit.model.WorkoutSet;
@@ -55,15 +56,16 @@ public class WorkoutSetController {
     }
 
     @PostMapping("/exercise/{exerciseId}")
-    public WorkoutSet addSet(@PathVariable Long exerciseId, @Valid @RequestBody WorkoutSet newSet) {
+    public WorkoutSet addSet(@PathVariable Long exerciseId, @Valid @RequestBody CreateWorkoutSetRequest request) {
         Exercise exercise = exerciseRepository.findById(exerciseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Exercitiul cu ID-ul " + exerciseId + " nu exista!"));
 
-        newSet.setId(null);
+        WorkoutSet newSet = new WorkoutSet();
+        newSet.setWeightKg(request.weightKg());
+        newSet.setReps(request.reps());
+        newSet.setDate(request.date() != null ? request.date() : LocalDate.now());
         newSet.setExercise(exercise);
-        if (newSet.getDate() == null) {
-            newSet.setDate(LocalDate.now());
-        }
+
         return setRepository.save(newSet);
     }
 }
